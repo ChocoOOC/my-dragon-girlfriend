@@ -41,7 +41,7 @@ nav .btn{min-height:40px;padding:0 16px}
 </style>
 <nav><div class="wrap">
 <a class="logo" href="#top">♢ MY DRAGON GIRLFRIEND</a>
-<div class="links"><a href="#sia">Meet Sia</a><a href="#cast">Characters</a><a href="#world">The World</a><a href="#gallery">Gallery</a></div>
+<div class="links"><a href="#trailer">Trailer</a><a href="#sia">Meet Sia</a><a href="#cast">Characters</a><a href="#world">The World</a><a href="#gallery">Gallery</a></div>
 <a class="btn play" href="#sia">Begin ♡</a>
 </div></nav>
 
@@ -71,12 +71,39 @@ nav .btn{min-height:40px;padding:0 16px}
 <p class="kick">2,000 years. One promise.</p>
 <h1>My Girlfriend<br>Returned as a <b>Dragon</b></h1>
 <p class="lead">Death couldn't separate you. Neither could two thousand years. Now she's back in Seoul, with horns, a hoard, and absolutely no intention of letting go.</p>
-<div class="cta"><a class="btn play" href="#sia">Begin Your Story ♡</a><a class="btn ghost" href="#sia">Meet Sia</a></div>
+<div class="cta"><a class="btn play" href="#sia">Begin Your Story ♡</a><a class="btn ghost" href="#trailer">▶ Watch Trailer</a></div>
 <div class="tags"><span>Romance</span><span>Comedy</span><span>Yandere</span><span>Urban Fantasy</span></div>
 </div>
 <div class="cover"><img src="img/cover.webp" alt="Cover art: Sia waving, title My Girlfriend Returned as a Dragon"></div>
 </div>
 </header>
+
+<style>
+#trailer{background:linear-gradient(180deg,var(--bg),var(--bg2) 60%,var(--bg))}
+.tv{position:relative;max-width:1060px;margin:0 auto;border-radius:22px;overflow:hidden;border:1px solid var(--gold);background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 60px rgba(200,20,60,.35);aspect-ratio:16/9}
+.tv video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.tv .playbig{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:0;padding:0;background:radial-gradient(ellipse at center,rgba(22,9,17,.15),rgba(22,9,17,.55));cursor:pointer}
+.tv .playbig span{display:flex;align-items:center;justify-content:center;width:96px;height:96px;border-radius:50%;background:linear-gradient(180deg,#e0264f,#9e0c2e);border:2px solid var(--gold);color:#fff;font-size:38px;padding-left:6px;box-shadow:0 0 40px rgba(200,20,60,.7);transition:transform .2s}
+.tv .playbig:hover span{transform:scale(1.08)}
+.tv.playing .playbig{display:none}
+.tnote{text-align:center;color:var(--mut);font-size:14px;margin:14px 0 0}
+@media(max-width:600px){.tv .playbig span{width:72px;height:72px;font-size:28px}}
+</style>
+<section class="sec" id="trailer"><div class="wrap">
+<div class="sec-h"><h2>Trailer <span class="script">she's home</span></h2><p>One year ago, she died. Now she's back as a 2,000-year-old dragon. Sound on.</p></div>
+<div class="tv" id="tv">
+<video id="tvid" preload="none" playsinline controls poster="img/trailer_poster.webp" aria-label="My Girlfriend Returned as a Dragon trailer">
+<source src="video/sia_trailer_1080p.mp4" type="video/mp4">
+</video>
+<button class="playbig" id="tvplay" aria-label="Play trailer"><span>▶</span></button>
+</div>
+<p class="tnote">Voices: ElevenLabs</p>
+</div></section>
+<script>
+(()=>{const tv=document.getElementById('tv'),v=document.getElementById('tvid'),b=document.getElementById('tvplay');
+b.addEventListener('click',()=>{tv.classList.add('playing');v.play().catch(()=>{});});
+v.addEventListener('play',()=>tv.classList.add('playing'));})();
+</script>
 
 <style>
 #sia{background:linear-gradient(180deg,var(--bg),var(--plum) 55%,var(--bg))}
