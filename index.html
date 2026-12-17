@@ -42,7 +42,7 @@ nav .btn{min-height:40px;padding:0 16px}
 <nav><div class="wrap">
 <a class="logo" href="#top">♢ MY DRAGON GIRLFRIEND</a>
 <div class="links"><a href="#trailer">Trailer</a><a href="#sia">Meet Sia</a><a href="#cast">Characters</a><a href="#world">The World</a><a href="#gallery">Gallery</a></div>
-<a class="btn play" href="#sia">Begin ♡</a>
+<button type="button" class="btn play" aria-haspopup="dialog" aria-controls="play-choice">Begin ♡</button>
 </div></nav>
 
 <style>
@@ -71,7 +71,7 @@ nav .btn{min-height:40px;padding:0 16px}
 <p class="kick">2,000 years. One promise.</p>
 <h1>My Girlfriend<br>Returned as a <b>Dragon</b></h1>
 <p class="lead">Death couldn't separate you. Neither could two thousand years. Now she's back in Seoul, with horns, a hoard, and absolutely no intention of letting go.</p>
-<div class="cta"><a class="btn play" href="#sia">Begin Your Story ♡</a><a class="btn ghost" href="#trailer">▶ Watch Trailer</a></div>
+<div class="cta"><button type="button" class="btn play" aria-haspopup="dialog" aria-controls="play-choice">Begin Your Story ♡</button><a class="btn ghost" href="#trailer">▶ Watch Trailer</a></div>
 <div class="tags"><span>Romance</span><span>Comedy</span><span>Yandere</span><span>Urban Fantasy</span></div>
 </div>
 <div class="cover"><img src="img/cover.webp" alt="Cover art: Sia waving, title My Girlfriend Returned as a Dragon"></div>
@@ -262,15 +262,37 @@ footer{padding:26px 0;border-top:1px solid var(--line);color:var(--mut);font-siz
 <img src="img/banner.webp" alt="Chat messages from Sia: I'm back, where are you, who is SHE, 99+ missed calls">
 <h2>She's already texting you.</h2>
 <p>99+ missed calls. Maybe you should answer.</p>
-<a class="btn play" href="#sia">Begin Your Story ♡</a>
+<button type="button" class="btn play" aria-haspopup="dialog" aria-controls="play-choice">Begin Your Story ♡</button>
 </div></section>
 <footer><div class="wrap">My Girlfriend Returned as a Dragon · an interactive story adaptation · all characters are adults</div></footer>
 
+<style>
+#play-choice{max-width:460px;padding:48px 28px 30px;text-align:center;box-shadow:0 24px 80px #0009,0 0 42px #c8143c33}
+#play-choice h2{font-size:clamp(24px,6vw,32px);line-height:1.2}
+#play-choice p{color:var(--mut);margin:12px 0 24px}
+.play-platforms{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.play-platforms .btn{justify-content:center;padding:0 14px}
+@media(max-width:360px){.play-platforms{grid-template-columns:1fr}}
+</style>
+<dialog id="play-choice" aria-labelledby="play-choice-title" aria-describedby="play-choice-description">
+<form method="dialog"><button class="x" aria-label="Close play options" value="close">×</button></form>
+<h2 id="play-choice-title">Your story starts here.</h2>
+<p id="play-choice-description">Choose where to play.</p>
+<div class="play-platforms">
+<a class="btn" href="https://ooc.ai/s/6b24344ff2078b17ed1cbd5c?ref_code=X2RCUB9E" target="_blank" rel="noopener noreferrer">Play on OOC</a>
+<a class="btn ghost" href="https://eka.chat/stories/758bd8f2-aee5-41d4-9b17-a172fe0774f0" target="_blank" rel="noopener noreferrer">Play on Eka</a>
+</div>
+</dialog>
+
 <script>
 {
-// Paste the OOC story link here to make every "Begin" button open it:
-const PLAY_URL = "https://ooc.ai/s/6b24344ff2078b17ed1cbd5c?ref_code=X2RCUB9E";
-if (PLAY_URL) document.querySelectorAll('.play').forEach(a => { a.href = PLAY_URL; a.target = "_blank"; a.rel = "noopener"; });
+const playChoice = document.getElementById('play-choice');
+document.querySelectorAll('.play').forEach(button => button.addEventListener('click', () => playChoice.showModal()));
+playChoice.addEventListener('click', e => {
+  if (e.target !== playChoice) return;
+  const bounds = playChoice.getBoundingClientRect();
+  if (e.clientX < bounds.left || e.clientX > bounds.right || e.clientY < bounds.top || e.clientY > bounds.bottom) playChoice.close();
+});
 
 const hearts = document.getElementById('hearts');
 for (let i = 0; i < 16; i++) { const h = document.createElement('i'); h.textContent = i % 3 ? '♥' : '✦'; h.style.left = Math.random() * 100 + '%'; h.style.fontSize = 10 + Math.random() * 18 + 'px'; h.style.animationDuration = 9 + Math.random() * 10 + 's'; h.style.animationDelay = -Math.random() * 18 + 's'; hearts.append(h); }
